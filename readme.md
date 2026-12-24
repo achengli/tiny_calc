@@ -17,6 +17,6 @@ commit being sure that is comprehensive.
 Code structure, syntax hierarchy and steps to be done for each method and instance was 
 precisely decided by me.
 
-## Missing build mechanisms
+## Missing building mechanisms
 
 Makefile or cmake build parts are missing until I decide to include them here, it will be soon.
