@@ -6,7 +6,9 @@
 #ifndef LEXER_H
 #define LEXER_H
 
-#define oK 0
-#define fucK -1
+#include "tiny.h"
+#include "token.h"
+
+int lex (const char *frm, struct token_container *tkns);
 
 #endif

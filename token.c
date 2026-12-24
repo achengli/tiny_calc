@@ -150,6 +150,126 @@ struct token_t *token_match (struct token_container *container, const struct tok
     return cur;
 }
 
+int token_push_eof (struct token_container *container, unsigned pos, unsigned col)
+{
+    struct token_t tkn;
+
+    tkn = (struct token_t){
+        .type = EOF,
+        .lexema = NULL,
+        .value.integer_value = 0,
+        .col = col,
+        .pos = pos
+    };
+
+    return token_push(container, &tkn);
+}
+
+int token_push_atom (struct token_container *container, const char *lexema, const number_t number, unsigned pos, unsigned col)
+{
+    struct token_t tkn;
+
+    if (!lexema) {
+        return fucK;
+    }
+
+    tkn = (struct token_t){
+        .type = ATOM,
+        .lexema = (char *)lexema,
+        .value = number,
+        .col = col,
+        .pos = pos
+    };
+
+    return token_push(container, &tkn);
+}
+
+int token_push_op (struct token_container *container, const op_type op, unsigned pos, unsigned col)
+{
+    static const char *op_lexema[] = {
+        "+",
+        "-",
+        "*",
+        "/",
+        "^",
+        "=",
+        ":"
+    };
+    struct token_t tkn;
+
+    if (op < SUM || op > ASG) {
+        return fucK;
+    }
+
+    tkn = (struct token_t){
+        .type = OP,
+        .lexema = (char *)op_lexema[op],
+        .value.integer_value = (int)op,
+        .col = col,
+        .pos = pos
+    };
+
+    return token_push(container, &tkn);
+}
+
+int token_push_symbol (struct token_container *container, const char *lexeme, unsigned pos, unsigned col)
+{
+    struct token_t tkn;
+
+    if (!lexeme) {
+        return fucK;
+    }
+
+    tkn = (struct token_t){
+        .type = SYMBOL,
+        .lexema = (char *)lexeme,
+        .value.integer_value = 0,
+        .col = col,
+        .pos = pos
+    };
+
+    return token_push(container, &tkn);
+}
+
+int token_push_expr (struct token_container *container, const char *expr, unsigned pos, unsigned col)
+{
+    struct token_t tkn;
+
+    if (!expr) {
+        return fucK;
+    }
+
+    tkn = (struct token_t){
+        .type = EXPR,
+        .lexema = (char *)expr,
+        .value.integer_value = 0,
+        .col = col,
+        .pos = pos
+    };
+
+    return token_push(container, &tkn);
+}
+
+int token_push_func (struct token_container *container, const char *func_name, unsigned pos, unsigned col)
+{
+    struct token_t tkn;
+
+    if (!func_name) {
+        return fucK;
+    }
+
+    tkn = (struct token_t){
+        .type = FUNC,
+        .lexema = (char *)func_name,
+        .value.integer_value = 0,
+        .col = col,
+        .pos = pos
+    };
+
+    return token_push(container, &tkn);
+}
+
+
 void token_clean (struct token_container *container)
 {
     unsigned idx;
