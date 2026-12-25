@@ -1,0 +1,5 @@
+# sample tiny_calc script
+x : 4
+y : x + 2
+y * 3
+y = 6
