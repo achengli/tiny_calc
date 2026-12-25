@@ -1,0 +1,6 @@
+# symbols can hold numbers or symbolic expressions
+x : a + 1
+x
+a : 3
+x
+x * 2

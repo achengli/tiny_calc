@@ -1,0 +1,5 @@
+# equation check after numeric assignment
+x : 4
+y : x + 2
+y = 6
+y = 5

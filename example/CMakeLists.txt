@@ -1,5 +1,3 @@
-add_executable(tiny_calc_repl repl.c)
-target_link_libraries(tiny_calc_repl PRIVATE tiny_calc)
-
-add_executable(tiny_calc_cli cli.c)
-target_link_libraries(tiny_calc_cli PRIVATE tiny_calc)
+add_executable(tiny_calc_example tiny_calc.c)
+target_link_libraries(tiny_calc_example PRIVATE tiny_calc)
+set_target_properties(tiny_calc_example PROPERTIES OUTPUT_NAME tiny_calc)
