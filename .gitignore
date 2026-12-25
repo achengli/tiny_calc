@@ -1,0 +1,25 @@
+# Build directories
+build/
+cmake-build-*/
+out/
+
+# CMake generated files
+CMakeCache.txt
+CMakeFiles/
+CMakeScripts/
+cmake_install.cmake
+install_manifest.txt
+compile_commands.json
+CTestTestfile.cmake
+Makefile
+lib_inc/
+
+# Compilation outputs
+*.o
+*.o.d
+*.a
+*.so
+*.dylib
+*.out
+tiny_calc_repl
+tiny_calc_cli
