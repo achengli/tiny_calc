@@ -6,9 +6,7 @@ author: Copyright NC-BY Yassin Achengli (c) 2026
 
 # -Tiny Calc-
 
-^^^^^^^
-(o-o): Here will be a logo or something.
-^^^^^^^
+![Tiny Calc](snap.PNG)
 
 Small symbolic expression calculator. My wish is to use it to build a simple calculator
 for embedded systems.
